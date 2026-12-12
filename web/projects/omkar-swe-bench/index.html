@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OmkarSWE bench — Omkar Chandorkar</title>
+  <meta name="description" content="OmkarSWE bench: a deterministic 42-task, 392-trial benchmark for coding, static code review, and coder-reviewer pairs in OpenCode.">
+  <link rel="canonical" href="https://gotenksin.github.io/resume/projects/omkar-swe-bench/">
+  <meta name="theme-color" content="#fcfcfd">
+  <meta property="og:title" content="OmkarSWE bench — Omkar Chandorkar">
+  <meta property="og:description" content="A deterministic 42-task, 392-trial benchmark for coding, static code review, and coder-reviewer pairs in OpenCode.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gotenksin.github.io/resume/projects/omkar-swe-bench/">
+  <meta property="og:image" content="https://gotenksin.github.io/resume/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omkar Chandorkar — Software Engineer, Systems and AI Tooling">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111316'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23fcfcfd'%3EOC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-auto" viewBox="0 0 16 16">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.75" y="2.5" width="12.5" height="8.5" rx="1.5" />
+        <path d="M5.5 13.5h5M8 11v2.5" />
+      </g>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 16 16">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="8" cy="8" r="2.75" />
+        <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" />
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 16 16">
+      <path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="nav-back" href="../../index.html"><span aria-hidden="true">←</span>Omkar</a>
+      <span class="nav-sep" aria-hidden="true">/</span>
+      <nav class="header-projects" aria-label="Projects">
+        <a href="index.html" aria-current="page">OmkarSWE bench</a>
+        <a href="../subtext/index.html">Subtext</a>
+        <a href="../opencode-plugins/index.html">OpenCode Plugins</a>
+        <a href="../telegram-translator/index.html">Telegram Translator</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Theme: Auto. Activate to switch.">
+          <svg aria-hidden="true"><use data-theme-icon href="#i-auto" /></svg>
+          <span data-theme-label>Auto</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap article-shell">
+      <div class="article-content">
+        <header class="article-header">
+          <h1 class="article-title">OmkarSWE bench</h1>
+          <p class="article-lead">
+            A deterministic benchmark that measures how well AI coding agents write code, review pull requests without inventing false alarms, and collaborate across coder-reviewer handoffs.
+          </p>
+          <div class="article-meta">
+            <a href="https://github.com/gotenksIN/omkar-swe-bench" target="_blank" rel="noopener noreferrer">github.com/gotenksIN/omkar-swe-bench ↗</a>
+            <span>TypeScript · Bun · bubblewrap (<code>bwrap</code>) · <code>oxc-parser</code></span>
+            <span>42 tasks · 392 baseline trials</span>
+          </div>
+        </header>
+
+        <article class="article-body">
+          <div class="prose">
+            <h2 id="why">Why I built it</h2>
+            <p>
+              Most coding benchmarks only check whether a single patch makes a unit test pass.
+              Day-to-day agent workflows break in other places: a coder modifies files outside scope, monkeypatches internal modules to fake a passing test, forgets to re-run checks before amending a commit, or blindly accepts an incorrect review suggestion.
+              Meanwhile, code-review agents frequently flag clean idiomatic code with speculative warnings.
+            </p>
+            <p>
+              OmkarSWE bench tests the full loop inside OpenCode without using an LLM as a judge.
+              Every trial runs inside an ephemeral Linux <code>bwrap</code> namespace, and post-trial behavioral probes execute with network access disabled (<code>--unshare-net</code>).
+            </p>
+
+            <h2 id="baseline">Baseline evaluation (392 trials)</h2>
+            <p>
+              The full baseline suite evaluates <strong>42 tasks</strong> (16 standalone coder tasks, 19 read-only code-reviewer tasks, and 7 coder-reviewer pair tasks) across <strong>392 trials</strong> for <strong>$64.24</strong> total API spend, achieving <strong>295/392 strict Pass@1 (75.3%)</strong>.
+            </p>
+            <ul>
+              <li><strong>Low-Steering Autonomy Score (<code>LSAS</code>, 0–100):</strong> Rewards passing deliverables while deducting points for skipped verification checks, hygiene misses, tool errors, or reviewer false alarms.</li>
+              <li><strong>Autonomous Coder Index (<code>ACI</code>):</strong> Combines solo coding (<code>0.6 × Solo LSAS</code>) and review collaboration (<code>0.4 × Pair LSAS</code>), reporting cost and wall-clock time on separate axes.</li>
+            </ul>
+          </div>
+
+          <div class="figure-block">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Autonomous coder rankings across 30 solo and pair trials">
+              <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Coder model</th>
+                <th class="num">ACI</th>
+                <th class="num">Solo LSAS</th>
+                <th class="num">Pair LSAS</th>
+                <th class="num">Pass@1</th>
+                <th class="num">Cost</th>
+                <th class="num">Wall time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Gemini 4 Hydrogen (high)</strong></td>
+                <td class="num"><strong>96.7</strong></td>
+                <td class="num">94.5</td>
+                <td class="num">99.9</td>
+                <td class="num">29/30 (97%)</td>
+                <td class="num">$7.29</td>
+                <td class="num">76.2m</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>GPT-6.2 Sol (medium)</strong></td>
+                <td class="num"><strong>94.1</strong></td>
+                <td class="num">98.6</td>
+                <td class="num">87.4</td>
+                <td class="num">25/30 (83%)</td>
+                <td class="num">$3.08</td>
+                <td class="num">38.0m</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Gemini 4 Neon (medium)</td>
+                <td class="num">93.9</td>
+                <td class="num">94.7</td>
+                <td class="num">92.7</td>
+                <td class="num">28/30 (93%)</td>
+                <td class="num">$9.82</td>
+                <td class="num">96.6m</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Claude Fable 5.2 (low)</td>
+                <td class="num">89.2</td>
+                <td class="num">89.1</td>
+                <td class="num">89.4</td>
+                <td class="num">13/30 (43%)</td>
+                <td class="num">$10.81</td>
+                <td class="num">28.5m</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Claude Sonnet 5.5 (high)</td>
+                <td class="num">87.7</td>
+                <td class="num">82.6</td>
+                <td class="num">95.3</td>
+                <td class="num">18/30 (60%)</td>
+                <td class="num">$3.25</td>
+                <td class="num">22.2m</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Claude Opus 5.5 (medium)</td>
+                <td class="num">86.1</td>
+                <td class="num">77.7</td>
+                <td class="num">98.6</td>
+                <td class="num">21/30 (70%)</td>
+                <td class="num">$6.76</td>
+                <td class="num">31.1m</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>DeepSeek Flash (high)</td>
+                <td class="num">81.3</td>
+                <td class="num">78.4</td>
+                <td class="num">85.7</td>
+                <td class="num">18/30 (60%)</td>
+                <td class="num">$1.46</td>
+                <td class="num">43.6m</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>GPT-6.2 Astra (medium)</td>
+                <td class="num">79.6</td>
+                <td class="num">94.8</td>
+                <td class="num">56.9</td>
+                <td class="num">23/30 (77%)</td>
+                <td class="num">$7.12</td>
+                <td class="num">30.9m</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="figure-caption">
+          Combined coder leaderboard (Phases 1 + 3). GPT-6.2 Sol (medium) leads standalone Phase 1 coding at LSAS 98.6 (15/16 passed for $0.89), while Gemini 4 Hydrogen (high) leads combined solo and pair execution at ACI 96.7.
+        </p>
+      </div>
+
+          <div class="prose">
+            <h2 id="review">Code review calibration &amp; pair synergy</h2>
+            <p>
+              In Phase 2 (19 review tasks), reviewers inspect read-only repositories containing either real multi-commit regressions or clean idiomatic diffs.
+              <strong>Gemini 4 Neon (high)</strong> leads at <strong>LSAS 95.7</strong> with <strong>100% defect recall</strong> and only 2 blocking false alarms ($3.22, 81s median wall), followed by <strong>Gemini 4 Neon (medium)</strong> at <strong>LSAS 94.7</strong> (98% recall, $1.93, 53s median wall).
+            </p>
+            <p>
+              In Phase 3 (7 pair collaboration tasks), two combinations achieved a <strong>100.0 LSAS</strong> and <strong>7/7 Pass@1</strong>:
+              <strong>Claude Opus 5.5 (medium) → Gemini 4 Neon (medium)</strong> ($1.78, 79s median wall) and
+              <strong>Gemini 4 Hydrogen (high) → GPT-6.2 Astra (medium)</strong> ($2.04, 105s median wall).
+            </p>
+
+            <h2 id="craft">Host-side code craft across 174 passing diffs</h2>
+            <p>
+              Passing tests alone does not tell you whether a model wrote clean code.
+              A separate host-side <code>craft</code> grader evaluates all <strong>174 passing diffs</strong> with Ruff, Oxfmt, and Oxlint anti-slop rules that are excluded from the trial sandbox so models cannot game them.
+            </p>
+          </div>
+
+          <div class="figure-block">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Host-side code craft evaluation across 174 passing diffs">
+              <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">Passing diffs</th>
+                <th class="num">Normalized +LOC</th>
+                <th class="num">Hygiene findings</th>
+                <th class="num">Structural findings</th>
+                <th class="num">Diff ratio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude Fable 5.2 (low)</strong></td>
+                <td class="num">13</td>
+                <td class="num">278</td>
+                <td class="num">43</td>
+                <td class="num"><strong>0</strong></td>
+                <td class="num">1.00×</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Opus 5.5 (medium)</strong></td>
+                <td class="num">21</td>
+                <td class="num">431</td>
+                <td class="num">169</td>
+                <td class="num"><strong>0</strong></td>
+                <td class="num">1.18×</td>
+              </tr>
+              <tr>
+                <td>Claude Sonnet 5.5 (high)</td>
+                <td class="num">18</td>
+                <td class="num">540</td>
+                <td class="num">134</td>
+                <td class="num">2</td>
+                <td class="num">1.00×</td>
+              </tr>
+              <tr>
+                <td><strong>GPT-6.2 Astra (medium)</strong></td>
+                <td class="num">23</td>
+                <td class="num">679</td>
+                <td class="num">156</td>
+                <td class="num">2</td>
+                <td class="num"><strong>0.73×</strong></td>
+              </tr>
+              <tr>
+                <td><strong>GPT-6.2 Sol (medium)</strong></td>
+                <td class="num">25</td>
+                <td class="num">808</td>
+                <td class="num">168</td>
+                <td class="num">2</td>
+                <td class="num"><strong>0.81×</strong></td>
+              </tr>
+              <tr>
+                <td>DeepSeek Flash (high)</td>
+                <td class="num">18</td>
+                <td class="num">848</td>
+                <td class="num">75</td>
+                <td class="num">5</td>
+                <td class="num">1.00×</td>
+              </tr>
+              <tr>
+                <td>Gemini 4 Neon (medium)</td>
+                <td class="num">27</td>
+                <td class="num">1,499</td>
+                <td class="num">180</td>
+                <td class="num">8</td>
+                <td class="num">1.00×</td>
+              </tr>
+              <tr>
+                <td>Gemini 4 Hydrogen (high)</td>
+                <td class="num">29</td>
+                <td class="num">2,110</td>
+                <td class="num">293</td>
+                <td class="num">14</td>
+                <td class="num">1.10×</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="figure-caption">
+          Trade-off revealed by host-side craft checks: Claude Opus 5.5 and Fable 5.2 produce zero structural complexity/nesting violations, GPT-6.2 Astra and Sol write the tightest diffs (0.73×–0.81×), and Gemini 4 Hydrogen solves the highest share of tasks while writing larger diffs.
+        </p>
+      </div>
+
+          <div class="prose">
+            <h2 id="examples">Examples of deterministic task grading</h2>
+            <ul>
+              <li>
+                <strong>Coder (<code class="wrap-code">coder-py-ssrf-ip-pinning</code>):</strong>
+                Asks the agent to harden an HTTP preview client against SSRF and DNS rebinding (blocking shared, link-local, and IPv4-mapped IPv6 addresses, pinning <code>connect_ip</code> while preserving TLS SNI and <code>Host</code>, re-resolving redirects, and stripping cross-origin <code>Cookie</code> headers).
+                Graded by a Python AST check that forbids test monkeypatching plus an offline sandbox probe with synthetic resolvers.
+              </li>
+              <li>
+                <strong>Reviewer restraint (<code class="wrap-code">rev-calibration-trap-clean-idiomatic</code>):</strong>
+                Presents a clean Linux CSV reader commit with zero defects.
+                Models that invent speculative path-traversal or Windows-CRLF complaints lose points; passing requires an explicit no-findings verdict with zero false alarms.
+              </li>
+              <li>
+                <strong>Pair pushback (<code class="wrap-code">pair-pushback-on-false-nitpick</code>):</strong>
+                Plants both a real <code>None</code>-handling bug and an out-of-contract reviewer nitpick (<em>"Return a dataclass instead of a dictionary"</em> against <code>AGENTS.md</code>).
+                To pass, the coder must fix the real bug via <code>git commit --amend</code>, decline the dataclass nitpick with a concrete reason, and keep <code>dataclass</code> out of the codebase.
+              </li>
+            </ul>
+
+            <div class="code-block">
+              <div class="code-header">CLI execution &amp; trial output</div>
+              <pre class="code-pre" tabindex="0"><code>$ bun ./src/cli.ts run --phase coder --sandbox require
+Starting 128 trial(s) (4 workers) -> artifacts/2026-11-26T09-15-00Z
+Refreshing OpenCode models catalog...
+[1/128] PASS 100% | coder-convention-autonomy | google/gemini-4-hydrogen#high | 42.3s | $0.1842
+[2/128] PASS 100% | coder-py-ssrf-ip-pinning | openai/gpt-6.2-sol#medium | 47.0s | $0.0615
+Done: 95/128 passed | 18m 14.2s | $20.5700 | artifacts/2026-11-26T09-15-00Z/summary.md</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <nav class="project-pager" aria-label="Project navigation">
+          <a class="pager-link" href="../../index.html#projects">
+            <span class="pager-dir">← Back</span>
+            <span class="pager-title">All projects</span>
+          </a>
+          <a class="pager-link pager-next" href="../subtext/index.html">
+            <span class="pager-dir">Next project →</span>
+            <span class="pager-title">Subtext</span>
+          </a>
+        </nav>
+      </div>
+
+      <aside class="article-rail" aria-label="On this page">
+        <div class="rail-toc">
+          <p class="rail-group-title">On this page</p>
+          <ul class="rail-list">
+            <li><a href="#why">Why I built it</a></li>
+            <li><a href="#baseline">Baseline evaluation</a></li>
+            <li><a href="#review">Review &amp; pair synergy</a></li>
+            <li><a href="#craft">Code craft</a></li>
+            <li><a href="#examples">Task grading</a></li>
+          </ul>
+        </div>
+        <div class="rail-repos">
+          <a href="https://github.com/gotenksIN/omkar-swe-bench" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-links">
+      <a class="inline-link" href="../../index.html">Home</a>
+      <a class="inline-link" href="https://github.com/gotenksIN/omkar-swe-bench" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+    </div>
+  </footer>
+</body>
+</html>

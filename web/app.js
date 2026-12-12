@@ -1,26 +1,22 @@
-const root = document.documentElement;
-const toggleBtn = document.querySelector("[data-theme-toggle]");
-const toggleLabel = document.querySelector("[data-theme-label]");
-const toggleIcon = document.querySelector("[data-theme-icon]");
+(() => {
+  const root = document.documentElement;
+  const btn = document.querySelector("[data-theme-toggle]");
+  const label = document.querySelector("[data-theme-label]");
+  const icon = document.querySelector("[data-theme-icon]");
+  const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
-if (toggleBtn && toggleLabel && toggleIcon) {
-  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-  const labels = { system: "System", light: "Light", dark: "Dark" };
-  const icons = { system: "#i-monitor", light: "#i-sun", dark: "#i-moon" };
-  const themeColors = [...document.querySelectorAll('meta[name="theme-color"]')].map((meta) => ({
-    meta,
-    original: meta.getAttribute("content"),
-  }));
-  const colors = { light: "#fafafa", dark: "#09090b" };
+  const metaTag = document.querySelector('meta[name="theme-color"]');
+  const themeHex = { light: "#fcfcfd", dark: "#0e1013" };
+  const labels = { system: "Auto", light: "Light", dark: "Dark" };
+  const icons = { system: "#i-auto", light: "#i-sun", dark: "#i-moon" };
 
   const currentMode = () => {
     const t = root.dataset.theme;
     return t === "light" || t === "dark" ? t : "system";
   };
 
-  // Step away from System to the theme opposite the OS, so the first click always changes the page.
-  const cycle = () =>
-    darkQuery.matches ? ["system", "light", "dark"] : ["system", "dark", "light"];
+  const resolvedScheme = (mode) =>
+    mode === "system" ? (darkMedia.matches ? "dark" : "light") : mode;
 
   const applyMode = (mode) => {
     if (mode === "system") {
@@ -34,70 +30,82 @@ if (toggleBtn && toggleLabel && toggleIcon) {
         localStorage.setItem("theme", mode);
       } catch {}
     }
-    // Keep the browser toolbar in step with an explicit choice; System restores the media-based colors.
-    for (const { meta, original } of themeColors) {
-      meta.setAttribute("content", mode === "system" ? original : colors[mode]);
+
+    if (metaTag) {
+      metaTag.setAttribute("content", themeHex[resolvedScheme(mode)]);
     }
-    toggleLabel.textContent = labels[mode];
-    toggleIcon.setAttribute("href", icons[mode]);
-    toggleBtn.setAttribute("aria-label", `Color theme: ${labels[mode]}. Click to switch.`);
+
+    if (btn && label && icon) {
+      label.textContent = labels[mode];
+      icon.setAttribute("href", icons[mode]);
+      btn.setAttribute("aria-label", `Theme: ${labels[mode]}. Activate to switch.`);
+    }
   };
 
   applyMode(currentMode());
-  toggleBtn.addEventListener("click", () => {
-    const modes = cycle();
-    applyMode(modes[(modes.indexOf(currentMode()) + 1) % modes.length]);
+
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const order = darkMedia.matches
+        ? ["system", "light", "dark"]
+        : ["system", "dark", "light"];
+      const next = order[(order.indexOf(currentMode()) + 1) % order.length];
+      applyMode(next);
+    });
+  }
+
+  darkMedia.addEventListener("change", () => {
+    if (currentMode() === "system" && metaTag) {
+      metaTag.setAttribute("content", themeHex[resolvedScheme("system")]);
+    }
   });
-}
 
-const navLinks = [...document.querySelectorAll(".site-nav a[href^='#']")];
-const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+  const activeProjectTab = document.querySelector('.header-projects a[aria-current="page"]');
+  if (activeProjectTab) {
+    activeProjectTab.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+  }
 
-if (sections.length === navLinks.length && sections.length > 0) {
-  const ACTIVE_OFFSET = 120;
-  const BOTTOM_SLACK = 24;
-  let ticking = false;
+  const tocLinks = Array.from(document.querySelectorAll(".rail-toc a[href^='#']"));
+  if (tocLinks.length) {
+    const targets = tocLinks
+      .map((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        return el ? { link, el } : null;
+      })
+      .filter(Boolean);
 
-  const setActive = (section) => {
-    for (const link of navLinks) {
-      const active = section !== null && link.getAttribute("href") === `#${section.id}`;
-      link.classList.toggle("is-active", active);
-      if (active) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
+    if (targets.length) {
+      const setActive = (activeLink) => {
+        for (const { link } of targets) {
+          if (link === activeLink) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        }
+      };
+
+      const updateActive = () => {
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) {
+          setActive(targets[targets.length - 1].link);
+          return;
+        }
+        const cutoff = Math.min(200, Math.round(window.innerHeight * 0.28));
+        let active = targets[0];
+        for (const t of targets) {
+          if (t.el.getBoundingClientRect().top <= cutoff) {
+            active = t;
+          }
+        }
+        setActive(active.link);
+      };
+
+      updateActive();
+      window.addEventListener("scroll", updateActive, { passive: true });
+      window.addEventListener("resize", updateActive, { passive: true });
     }
-  };
-
-  const update = () => {
-    ticking = false;
-    if (sections[0].getBoundingClientRect().top > ACTIVE_OFFSET) {
-      setActive(null);
-      return;
-    }
-    const doc = document.documentElement;
-    if (window.innerHeight + window.scrollY >= doc.scrollHeight - BOTTOM_SLACK) {
-      setActive(sections[sections.length - 1]);
-      return;
-    }
-    let current = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= ACTIVE_OFFSET) current = section;
-    }
-    setActive(current);
-  };
-
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
-  };
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
-  update();
-}
+  }
+})();

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Subtext — Omkar Chandorkar</title>
+  <meta name="description" content="Subtext: English WebVTT subtitles for everything said, shown, and implied in foreign-language video.">
+  <link rel="canonical" href="https://gotenksin.github.io/resume/projects/subtext/">
+  <meta name="theme-color" content="#fcfcfd">
+  <meta property="og:title" content="Subtext — Omkar Chandorkar">
+  <meta property="og:description" content="English WebVTT subtitles for everything said, shown, and implied in foreign-language video.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gotenksin.github.io/resume/projects/subtext/">
+  <meta property="og:image" content="https://gotenksin.github.io/resume/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omkar Chandorkar — Software Engineer, Systems and AI Tooling">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111316'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23fcfcfd'%3EOC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-auto" viewBox="0 0 16 16">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.75" y="2.5" width="12.5" height="8.5" rx="1.5" />
+        <path d="M5.5 13.5h5M8 11v2.5" />
+      </g>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 16 16">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="8" cy="8" r="2.75" />
+        <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" />
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 16 16">
+      <path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="nav-back" href="../../index.html"><span aria-hidden="true">←</span>Omkar</a>
+      <span class="nav-sep" aria-hidden="true">/</span>
+      <nav class="header-projects" aria-label="Projects">
+        <a href="../omkar-swe-bench/index.html">OmkarSWE bench</a>
+        <a href="index.html" aria-current="page">Subtext</a>
+        <a href="../opencode-plugins/index.html">OpenCode Plugins</a>
+        <a href="../telegram-translator/index.html">Telegram Translator</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Theme: Auto. Activate to switch.">
+          <svg aria-hidden="true"><use data-theme-icon href="#i-auto" /></svg>
+          <span data-theme-label>Auto</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap article-shell">
+      <div class="article-content">
+        <header class="article-header">
+          <h1 class="article-title">Subtext</h1>
+          <p class="article-lead">
+            English WebVTT subtitles for everything said, shown, and implied in foreign-language video.
+          </p>
+          <div class="article-meta">
+            <a href="https://github.com/gotenksIN/subtext" target="_blank" rel="noopener noreferrer">github.com/gotenksIN/subtext ↗</a>
+            <span>Python 3.14 · Gemini API (<code>gemini-4-hydrogen</code>) · FFmpeg · Pydantic</span>
+          </div>
+        </header>
+
+        <article class="article-body">
+          <div class="prose">
+            <h2 id="problems">What breaks in naive video subtitling</h2>
+            <p>
+              Audio-only transcription misses half the story in foreign interviews, variety shows, and technical talks: lower-third nameplates, editorial pop-up captions, and visual punchlines disappear completely.
+              Splitting a long video into 60-second chunks so multimodal models can watch the frames introduces three new failure modes:
+            </p>
+            <ol>
+              <li><strong>Mangled proper nouns:</strong> Without external context, models guess phonetic spellings for guest names and technical terms or invent inconsistent speaker labels across chunks.</li>
+              <li><strong>Chunk-seam cutoffs:</strong> Sentences spoken across a 60-second keyframe split get clipped, duplicated, or dropped between workers.</li>
+              <li><strong>Visual caption drift:</strong> Later audio or text cleanup passes accidentally delete or rewrite bracketed on-screen captions that only existed in the video frames.</li>
+            </ol>
+          </div>
+
+          <div class="figure-block">
+            <div class="compare-grid">
+              <div class="compare-pane">
+                <div class="compare-label">Single-pass chunk output (unrepaired)</div>
+                <pre class="compare-pre" tabindex="0"><code>00:58.400 --&gt; 01:00.000
+CAR, THE GARDEN: When we recorded the Opus
+
+01:00.000 --&gt; 01:02.900
+[Guest Profile]
+Speaker 2: track in Seoul, the mic clipped.</code></pre>
+              </div>
+              <div class="compare-pane">
+                <div class="compare-label">Subtext 4-pass output (grounded &amp; boundary-repaired)</div>
+                <pre class="compare-pre" tabindex="0"><code>00:58.400 --&gt; 01:02.850
+[Guest Profile]
+Car, the Garden: When we recorded the Opus track in Seoul,
+the mic clipped.</code></pre>
+              </div>
+            </div>
+            <p class="figure-caption">
+              Preflight grounding canonicalizes speaker casing (<code>Car, the Garden</code>) and domain terms (<code>Opus</code>), while Pass 2 heals the 01:00.000 seam against continuous audio without losing the bracketed <code>[Guest Profile]</code> visual caption.
+            </p>
+          </div>
+
+          <div class="prose">
+            <h2 id="pipeline">How the four-pass pipeline works</h2>
+            <p>
+              All four passes default to <code>gemini-4-hydrogen</code> at <code>high</code> thinking level:
+            </p>
+            <ul>
+              <li>
+                <strong>Pass 0 — Parallel preflight research:</strong>
+                Runs grounded Google Search, URL Context, and direct YouTube video analysis (when given <code>--context-url</code>) concurrently while FFmpeg splits the video at keyframes (<code>-c copy</code>, 60s chunks) and extracts a complete 48 kHz mono Ogg Opus audio track.
+                If search grounding or a context URL fails, Subtext stops immediately rather than silently degrading to ungrounded guesses.
+              </li>
+              <li>
+                <strong>Pass 1 — Concurrent chunk subtitling:</strong>
+                Processes video chunks across 7 concurrent workers with the grounded candidate speaker roster.
+                On-screen editorial captions are rendered directly in square brackets (such as <code>[Banner]</code>) without mechanical <code>"On-screen text:"</code> prefixes.
+              </li>
+              <li>
+                <strong>Pass 2 — Boundary audio repair:</strong>
+                Sends the complete extracted audio track and stitched script to repair cutoffs within <code>±10s</code> of every chunk seam.
+                Host-side validation discards edits outside the 10-second window and enforces exact preservation of bracketed visual text fragments.
+              </li>
+              <li>
+                <strong>Pass 3 — Global text polish (and <code>--refine-only</code>):</strong>
+                Proofreads the complete script against the preflight context to unify speaker labels, idioms, and proper nouns without shifting timestamps.
+                Existing <code>.vtt</code> files can run Pass 0 + Pass 3 directly via <code>--refine-only</code> without running FFmpeg.
+              </li>
+            </ul>
+
+            <h2 id="reliability">Reliability and failure recovery</h2>
+            <p>
+              Long video runs cannot afford to lose 20 minutes of API work to a transient network drop or malformed JSON response.
+              Every Gemini response is validated against strict Pydantic schemas (<code>extra="forbid"</code>) and host invariants for cue ordering, bracket balance, and cue class (<code>dialogue</code>, <code>editorial</code>, or <code>mixed</code>).
+            </p>
+            <p>
+              Intermediate chunks and caches live in a content-addressed work directory protected by a non-blocking process lock so two runs cannot clobber each other.
+              Every JSON checkpoint and final WebVTT output is written to a temporary sibling, verified with strict WebVTT parsing, and swapped into place atomically.
+              Interrupted runs resume from completed chunks on the next invocation.
+            </p>
+
+            <div class="code-block">
+              <div class="code-header">CLI usage</div>
+              <pre class="code-pre" tabindex="0"><code># Full 4-pass generation with YouTube grounding context
+$ uv run python gemini_subs.py talk.webm \
+    --context-url "https://youtube.com/watch?v=..." \
+    --output talk.vtt
+
+# Polish an existing WebVTT file without video splitting
+$ uv run python gemini_subs.py draft.vtt --refine-only -o polished.vtt</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <nav class="project-pager" aria-label="Project navigation">
+          <a class="pager-link" href="../omkar-swe-bench/index.html">
+            <span class="pager-dir">← Previous project</span>
+            <span class="pager-title">OmkarSWE bench</span>
+          </a>
+          <a class="pager-link pager-next" href="../opencode-plugins/index.html">
+            <span class="pager-dir">Next project →</span>
+            <span class="pager-title">OpenCode Agent Plugins</span>
+          </a>
+        </nav>
+      </div>
+
+      <aside class="article-rail" aria-label="On this page">
+        <div class="rail-toc">
+          <p class="rail-group-title">On this page</p>
+          <ul class="rail-list">
+            <li><a href="#problems">What breaks</a></li>
+            <li><a href="#pipeline">Four-pass pipeline</a></li>
+            <li><a href="#reliability">Reliability</a></li>
+          </ul>
+        </div>
+        <div class="rail-repos">
+          <a href="https://github.com/gotenksIN/subtext" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-links">
+      <a class="inline-link" href="../../index.html">Home</a>
+      <a class="inline-link" href="https://github.com/gotenksIN/subtext" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Telegram Translator — Omkar Chandorkar</title>
+  <meta name="description" content="Telegram Translator: a Gemini-powered Python bot that translates messages and full X, YouTube, and web posts with cultural notes and pinned-IP SSRF protection.">
+  <link rel="canonical" href="https://gotenksin.github.io/resume/projects/telegram-translator/">
+  <meta name="theme-color" content="#fcfcfd">
+  <meta property="og:title" content="Telegram Translator — Omkar Chandorkar">
+  <meta property="og:description" content="A Gemini-powered Python bot that translates messages and full X, YouTube, and web posts with cultural notes and pinned-IP SSRF protection.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gotenksin.github.io/resume/projects/telegram-translator/">
+  <meta property="og:image" content="https://gotenksin.github.io/resume/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omkar Chandorkar — Software Engineer, Systems and AI Tooling">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111316'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23fcfcfd'%3EOC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-auto" viewBox="0 0 16 16">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.75" y="2.5" width="12.5" height="8.5" rx="1.5" />
+        <path d="M5.5 13.5h5M8 11v2.5" />
+      </g>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 16 16">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="8" cy="8" r="2.75" />
+        <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" />
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 16 16">
+      <path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="nav-back" href="../../index.html"><span aria-hidden="true">←</span>Omkar</a>
+      <span class="nav-sep" aria-hidden="true">/</span>
+      <nav class="header-projects" aria-label="Projects">
+        <a href="../omkar-swe-bench/index.html">OmkarSWE bench</a>
+        <a href="../subtext/index.html">Subtext</a>
+        <a href="../opencode-plugins/index.html">OpenCode Plugins</a>
+        <a href="index.html" aria-current="page">Telegram Translator</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Theme: Auto. Activate to switch.">
+          <svg aria-hidden="true"><use data-theme-icon href="#i-auto" /></svg>
+          <span data-theme-label>Auto</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap article-shell">
+      <div class="article-content">
+        <header class="article-header">
+          <h1 class="article-title">Telegram Translator</h1>
+          <p class="article-lead">
+            A Telegram bot that translates foreign-language messages and shared X/Twitter, YouTube, and web links in place—without requiring you to add the bot to private chats.
+          </p>
+          <div class="article-meta">
+            <a href="https://github.com/gotenksIN/telegram-translator" target="_blank" rel="noopener noreferrer">github.com/gotenksIN/telegram-translator ↗</a>
+            <span>Python 3.13 · Gemini API · Pydantic · <code>yt-dlp</code></span>
+          </div>
+        </header>
+
+        <article class="article-body">
+          <div class="prose">
+            <h2 id="problem">Why built-in chat translation falls short on links</h2>
+            <p>
+              Friends frequently share bare X/Twitter status URLs, YouTube videos, or YouTube community posts in group chats.
+              Client-side translation can only translate the raw URL string or a truncated link snippet, and most private groups do not allow adding third-party bots as permanent chat members.
+            </p>
+            <p>
+              Telegram Translator fetches the full underlying post or video metadata, translates idioms naturally through a Pydantic-validated Gemini schema (<code>TranslationResponse</code>), and appends a one-sentence <code>Translator's note</code> only when wordplay, slang, or cultural context needs explanation.
+            </p>
+          </div>
+
+          <div class="figure-block">
+            <div class="compare-grid">
+              <div class="compare-pane">
+                <div class="compare-label">Shared link in any chat (Guest Mode trigger)</div>
+                <pre class="compare-pre" tabindex="0"><code>Shared message:
+https://x.com/studio_jp/status/189402...
+
+Your reply (no bot membership needed):
+preview @translator_bot</code></pre>
+              </div>
+              <div class="compare-pane">
+                <div class="compare-label">In-place bot translation &amp; cultural note</div>
+                <pre class="compare-pre" tabindex="0"><code>Translation from Japanese (source):
+
+The maintenance stream starts at 8 PM JST tomorrow. We are walking
+on thin ice with the build servers, so send questions early.
+
+Translator's note: The original idiom ("stepping on thin ice") playfully
+references last week's overloaded patch rollout.</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="prose">
+            <h2 id="modes">Three ways to trigger a translation</h2>
+            <ul>
+              <li>
+                <strong>Direct commands (<code>/translate_preview</code>, <code>/translate_message</code>):</strong>
+                Reply to any message or media caption in chats where the bot is present.
+                <code>/translate_preview</code> extracts full post text from X/Twitter links, YouTube videos and Shorts (via an isolated spawned <code>yt-dlp</code> subprocess), YouTube community posts (<code>discussionForumPosting</code> JSON), or OpenGraph metadata.
+              </li>
+              <li>
+                <strong>Telegram Guest Mode (<code>preview @bot</code>, <code>message @bot</code>):</strong>
+                Works in private DMs, groups, and supergroups where the bot is not a member.
+                Putting the mention after the keyword avoids triggering Telegram's inline-query popup; the bot posts a placeholder and edits it in place once translation finishes.
+              </li>
+              <li>
+                <strong>Inline Mode with owner confirmation:</strong>
+                Type <code>@bot &lt;text or URL&gt;</code> in any chat to post a card with a <strong>Translate</strong> button backed by a short-lived cryptographic token (<code>tr:&lt;token&gt;</code>, 300s TTL) so only the sender can confirm API spend.
+              </li>
+            </ul>
+
+            <h2 id="security">Network and runtime hardening</h2>
+            <p>
+              Fetching arbitrary user-supplied URLs makes a bot an immediate Server-Side Request Forgery (SSRF) and denial-of-service target.
+              Every network boundary and service resource is constrained explicitly:
+            </p>
+          </div>
+
+          <div class="figure-block">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Security and runtime controls in Telegram Translator">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Boundary</th>
+                    <th>Enforcement mechanism</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>SSRF &amp; DNS rebinding</strong></td>
+                    <td>Resolves DNS beforehand, rejects non-global, multicast, reserved, and site-local IPs, and connects directly to the validated IP while preserving TLS SNI and <code>Host</code> across both async HTTP fetches and custom <code>ValidatedYoutubeDL</code> transport handlers.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Redirect &amp; payload limits</strong></td>
+                    <td>Caps redirects at 5 hops (re-validating every hop and blocking HTTPS-to-HTTP downgrades), disables response compression bombs (<code>Accept-Encoding: identity</code>), and bounds bodies to 2 MiB for HTML and 8 MiB for YouTube metadata.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Admission &amp; rate control</strong></td>
+                    <td>Enforces a 3-slot bounded concurrency semaphore and a 10-requests-per-60-seconds monotonic sliding window before calling Gemini.</td>
+                  </tr>
+                  <tr>
+                    <td><strong><code>systemd</code> service jail</strong></td>
+                    <td>Runs as an unprivileged user unit with <code>MemoryMax=512M</code>, <code>CPUQuota=100%</code>, <code>ProtectSystem=full</code>, <code>PrivateTmp=true</code>, <code>NoNewPrivileges=true</code>, and <code>UMask=0077</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <nav class="project-pager" aria-label="Project navigation">
+          <a class="pager-link" href="../opencode-plugins/index.html">
+            <span class="pager-dir">← Previous project</span>
+            <span class="pager-title">OpenCode Agent Plugins</span>
+          </a>
+          <a class="pager-link pager-next" href="../../index.html#projects">
+            <span class="pager-dir">Back to index →</span>
+            <span class="pager-title">All projects</span>
+          </a>
+        </nav>
+      </div>
+
+      <aside class="article-rail" aria-label="On this page">
+        <div class="rail-toc">
+          <p class="rail-group-title">On this page</p>
+          <ul class="rail-list">
+            <li><a href="#problem">Why it exists</a></li>
+            <li><a href="#modes">Three trigger modes</a></li>
+            <li><a href="#security">Security &amp; limits</a></li>
+          </ul>
+        </div>
+        <div class="rail-repos">
+          <a href="https://github.com/gotenksIN/telegram-translator" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-links">
+      <a class="inline-link" href="../../index.html">Home</a>
+      <a class="inline-link" href="https://github.com/gotenksIN/telegram-translator" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+    </div>
+  </footer>
+</body>
+</html>

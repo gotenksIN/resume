@@ -123,8 +123,8 @@ def bust_asset_cache() -> None:
                 seen_attrs.add(key)
 
         line_offsets = [0]
-        for line in html.splitlines(keepends=True):
-            line_offsets.append(line_offsets[-1] + len(line))
+        for line in html.split("\n")[:-1]:
+            line_offsets.append(line_offsets[-1] + len(line) + 1)
 
         replacements: list[tuple[int, int, str]] = []
         for expected_tag, attr, name in ASSET_SPECS:

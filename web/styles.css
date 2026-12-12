@@ -115,7 +115,8 @@ pre {
 
 p code,
 li code,
-td code {
+td code,
+.article-meta code {
   font-size: 0.875em;
   background-color: var(--code-bg);
   color: var(--code-text);
@@ -753,6 +754,10 @@ main:focus {
   margin: 1.5rem 0;
 }
 
+.figure-block + .prose {
+  margin-top: 2.25rem;
+}
+
 .figure-caption {
   margin-top: 0.55rem;
   font-size: 0.84375rem;
@@ -815,7 +820,6 @@ main:focus {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin: 1.5rem 0;
   max-width: var(--measure);
 }
 
@@ -956,8 +960,7 @@ main:focus {
 }
 
 @media (max-width: 720px) {
-  .project-index,
-  .compare-grid {
+  .project-index {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
@@ -1007,6 +1010,7 @@ main:focus {
 
 @media print {
   :root,
+  :root:not([data-theme="light"]),
   :root[data-theme="dark"] {
     color-scheme: light;
     --bg: #ffffff;
@@ -1016,13 +1020,15 @@ main:focus {
     --text-secondary: #334155;
     --muted: #475569;
     --border: #cbd5e1;
+    --border-strong: #cbd5e1;
+    --accent: #1d4ed8;
+    --accent-hover: #1e3a8a;
     --code-bg: #f8fafc;
     --code-text: #0f172a;
   }
 
   .skip-link,
   .site-header,
-  .header-projects,
   .article-rail,
   .project-pager,
   .site-footer {
@@ -1043,6 +1049,7 @@ main:focus {
   .timeline-item,
   .oss-row,
   .compare-pane,
+  .code-block,
   .table-scroll {
     break-inside: avoid;
   }

@@ -61,8 +61,12 @@
   });
 
   const activeProjectTab = document.querySelector('.header-projects a[aria-current="page"]');
-  if (activeProjectTab) {
-    activeProjectTab.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+  const headerProjectsNav = activeProjectTab?.closest(".header-projects");
+  if (activeProjectTab && headerProjectsNav && headerProjectsNav.scrollWidth > headerProjectsNav.clientWidth) {
+    const navRect = headerProjectsNav.getBoundingClientRect();
+    const tabRect = activeProjectTab.getBoundingClientRect();
+    headerProjectsNav.scrollLeft +=
+      tabRect.left - navRect.left - (navRect.width - tabRect.width) / 2;
   }
 
   const tocLinks = Array.from(document.querySelectorAll(".rail-toc a[href^='#']"));

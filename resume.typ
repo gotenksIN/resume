@@ -128,7 +128,7 @@
     date: "2026",
     url: "https://github.com/gotenksIN/omkar-swe-bench",
     body: [
-      - Built an OpenCode benchmark running 37 tasks (coder, reviewer, pair) across 421 sandboxed `bwrap` trials.
+      - Built an OpenCode benchmark running 42 tasks (coder, reviewer, pair) across 392 `bwrap` trials.
       - Graded outputs via behavioral probes, AST checks, Git invariants, and trace verification (`LSAS`/`ACI`).
     ],
   )
@@ -142,10 +142,10 @@
     ],
   )
   #entry(
-    "Video Subtitler",
+    "Subtext",
     role: "Python · Gemini API · FFmpeg · Pydantic",
     date: "2026",
-    url: "https://github.com/gotenksIN/video-subtitler",
+    url: "https://github.com/gotenksIN/subtext",
     body: [
       - Built a four-pass CLI generating English WebVTT subtitles with parallel grounding and Pydantic.
       - Added 7-worker chunking, `[boundary ± 10s]` audio repair, `fcntl.flock` retries, and atomic~writes.

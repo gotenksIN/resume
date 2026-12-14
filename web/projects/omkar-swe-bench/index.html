@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>OmkarSWE bench · Omkar Chandorkar</title>
-  <meta name="description" content="OmkarSWE bench: a deterministic 42-task, 392-trial benchmark for coding, static code review, and coder-reviewer pairs in OpenCode.">
+  <meta name="description" content="OmkarSWE bench: a deterministic 44-task, 557-trial benchmark for coding, static code review, and coder-reviewer pairs in OpenCode.">
   <link rel="canonical" href="https://gotenksin.github.io/resume/projects/omkar-swe-bench/">
   <meta name="theme-color" content="#fcfcfd">
   <meta property="og:title" content="OmkarSWE bench · Omkar Chandorkar">
-  <meta property="og:description" content="A deterministic 42-task, 392-trial benchmark for coding, static code review, and coder-reviewer pairs in OpenCode.">
+  <meta property="og:description" content="A deterministic 44-task, 557-trial benchmark for coding, static code review, and coder-reviewer pairs in OpenCode.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://gotenksin.github.io/resume/projects/omkar-swe-bench/">
   <meta property="og:image" content="https://gotenksin.github.io/resume/og-image.png">
@@ -81,8 +81,9 @@
           </p>
           <div class="article-meta">
             <a href="https://github.com/gotenksIN/omkar-swe-bench" target="_blank" rel="noopener noreferrer">github.com/gotenksIN/omkar-swe-bench ↗</a>
+            <a href="https://gotenksin.github.io/omkar-swe-bench/" target="_blank" rel="noopener noreferrer">Interactive report ↗</a>
             <span>TypeScript · Bun · bubblewrap (<code>bwrap</code>) · <code>oxc-parser</code></span>
-            <span>42 tasks · 392 baseline trials</span>
+            <span>44 tasks · 557 baseline trials</span>
           </div>
         </header>
 
@@ -99,117 +100,117 @@
               Every trial runs inside an ephemeral Linux <code>bwrap</code> namespace, and post-trial behavioral probes execute with network access disabled (<code>--unshare-net</code>).
             </p>
 
-            <h2 id="baseline">Baseline evaluation (392 trials)</h2>
+            <h2 id="baseline">Baseline evaluation (557 trials)</h2>
             <p>
-              The full baseline suite evaluates <strong>42 tasks</strong> (16 standalone coder tasks, 19 read-only code-reviewer tasks, and 7 coder-reviewer pair tasks) across <strong>392 trials</strong> for <strong>$64.24</strong> total API spend, achieving <strong>295/392 strict Pass@1 (75.3%)</strong>.
+              The full baseline suite evaluates <strong>44 tasks</strong> (18 standalone coder tasks, 19 read-only code-reviewer tasks, and 7 coder-reviewer pair tasks) across <strong>557 trials</strong> for <strong>$92.09</strong> total API spend, achieving <strong>497/557 Pass@1 (89.2%)</strong>.
             </p>
             <ul>
-              <li><strong>Low-Steering Autonomy Score (<code>LSAS</code>, 0–100):</strong> Rewards passing deliverables while deducting points for skipped verification checks, hygiene misses, tool errors, or reviewer false alarms.</li>
-              <li><strong>Autonomous Coder Index (<code>ACI</code>):</strong> Combines solo coding (<code>0.6 × Solo LSAS</code>) and review collaboration (<code>0.4 × Pair LSAS</code>), reporting cost and wall-clock time on separate axes.</li>
+              <li><strong>Banded Quality Score (<code>Q</code>, 0–100):</strong> Scores clean passing deliverables between <code>75</code> and <code>100</code> (deducting for tool friction or bloated diffs), assigns <code>30–60</code> when tests pass with hygiene misses, and scores failures <code>0–15</code>; code-reviewer scoring (<code>Q_rev</code>) weighs defect recall against false alarms.</li>
+              <li><strong>Autonomous Coder Index (<code>ACI</code>):</strong> Blends standalone coding (<code>Solo Q</code>) and pair collaboration (<code>Collab Q</code>) with equal weight per task, keeping mean attempt cost and timeout-penalized wall time (<code>PAR-1</code>) on separate Pareto axes.</li>
             </ul>
           </div>
 
           <div class="figure-block">
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Autonomous coder rankings across 30 solo and pair trials">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Autonomous coder rankings across 53 solo and pair trials per model">
               <table class="data-table">
             <thead>
               <tr>
                 <th>Rank</th>
                 <th>Coder model</th>
                 <th class="num">ACI</th>
-                <th class="num">Solo LSAS</th>
-                <th class="num">Pair LSAS</th>
+                <th class="num">Solo Q</th>
+                <th class="num">Collab Q</th>
                 <th class="num">Pass@1</th>
                 <th class="num">Cost</th>
-                <th class="num">Wall time</th>
+                <th class="num">PAR-1</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>1</td>
-                <td><strong>Gemini 4 Hydrogen (high)</strong></td>
-                <td class="num"><strong>96.7</strong></td>
-                <td class="num">94.5</td>
-                <td class="num">99.9</td>
-                <td class="num">29/30 (97%)</td>
-                <td class="num">$7.29</td>
-                <td class="num">76.2m</td>
+                <td><strong>GPT-6.3 Astra (medium)</strong></td>
+                <td class="num"><strong>98.5</strong></td>
+                <td class="num">98.3</td>
+                <td class="num">99.1</td>
+                <td class="num">53/53 (100%)</td>
+                <td class="num">$9.49</td>
+                <td class="num">44.8s</td>
               </tr>
               <tr>
                 <td>2</td>
-                <td><strong>GPT-6.2 Sol (medium)</strong></td>
-                <td class="num"><strong>94.1</strong></td>
-                <td class="num">98.6</td>
-                <td class="num">87.4</td>
-                <td class="num">25/30 (83%)</td>
-                <td class="num">$3.08</td>
-                <td class="num">38.0m</td>
+                <td><strong>Gemini 4 Hydrogen (high)</strong></td>
+                <td class="num"><strong>97.0</strong></td>
+                <td class="num">98.3</td>
+                <td class="num">93.7</td>
+                <td class="num">51/53 (96%)</td>
+                <td class="num">$12.22</td>
+                <td class="num">146.8s</td>
               </tr>
               <tr>
                 <td>3</td>
-                <td>Gemini 4 Neon (medium)</td>
-                <td class="num">93.9</td>
-                <td class="num">94.7</td>
-                <td class="num">92.7</td>
-                <td class="num">28/30 (93%)</td>
-                <td class="num">$9.82</td>
-                <td class="num">96.6m</td>
+                <td><strong>GPT-6.2 Sol (medium)</strong></td>
+                <td class="num"><strong>96.5</strong></td>
+                <td class="num">98.4</td>
+                <td class="num">91.7</td>
+                <td class="num">50/53 (94%)</td>
+                <td class="num">$5.51</td>
+                <td class="num">94.0s</td>
               </tr>
               <tr>
                 <td>4</td>
-                <td>Claude Fable 5.2 (low)</td>
-                <td class="num">89.2</td>
-                <td class="num">89.1</td>
-                <td class="num">89.4</td>
-                <td class="num">13/30 (43%)</td>
-                <td class="num">$10.81</td>
-                <td class="num">28.5m</td>
+                <td>Gemini 4 Neon (medium)</td>
+                <td class="num">95.5</td>
+                <td class="num">94.0</td>
+                <td class="num">99.6</td>
+                <td class="num">52/53 (98%)</td>
+                <td class="num">$15.80</td>
+                <td class="num">123.6s</td>
               </tr>
               <tr>
                 <td>5</td>
-                <td>Claude Sonnet 5.5 (high)</td>
-                <td class="num">87.7</td>
-                <td class="num">82.6</td>
-                <td class="num">95.3</td>
-                <td class="num">18/30 (60%)</td>
-                <td class="num">$3.25</td>
-                <td class="num">22.2m</td>
+                <td>DeepSeek V4.1 Flash 1214 (high)</td>
+                <td class="num">94.0</td>
+                <td class="num">95.5</td>
+                <td class="num">90.3</td>
+                <td class="num">49/53 (92%)</td>
+                <td class="num">$2.69</td>
+                <td class="num">85.9s</td>
               </tr>
               <tr>
                 <td>6</td>
-                <td>Claude Opus 5.5 (medium)</td>
-                <td class="num">86.1</td>
-                <td class="num">77.7</td>
-                <td class="num">98.6</td>
-                <td class="num">21/30 (70%)</td>
-                <td class="num">$6.76</td>
-                <td class="num">31.1m</td>
+                <td>Claude Sonnet 5.5 (high)</td>
+                <td class="num">90.0</td>
+                <td class="num">88.8</td>
+                <td class="num">92.8</td>
+                <td class="num">48/53 (91%)</td>
+                <td class="num">$5.38</td>
+                <td class="num">97.1s</td>
               </tr>
               <tr>
                 <td>7</td>
-                <td>DeepSeek Flash (high)</td>
-                <td class="num">81.3</td>
-                <td class="num">78.4</td>
-                <td class="num">85.7</td>
-                <td class="num">18/30 (60%)</td>
-                <td class="num">$1.46</td>
-                <td class="num">43.6m</td>
+                <td>Claude Opus 5.5 (medium)</td>
+                <td class="num">84.6</td>
+                <td class="num">83.2</td>
+                <td class="num">88.0</td>
+                <td class="num">43/53 (81%)</td>
+                <td class="num">$10.43</td>
+                <td class="num">154.6s</td>
               </tr>
               <tr>
                 <td>8</td>
-                <td>GPT-6.2 Astra (medium)</td>
-                <td class="num">79.6</td>
-                <td class="num">94.8</td>
-                <td class="num">56.9</td>
-                <td class="num">23/30 (77%)</td>
-                <td class="num">$7.12</td>
-                <td class="num">30.9m</td>
+                <td>Claude Fable 5.2 (medium)</td>
+                <td class="num">84.2</td>
+                <td class="num">82.0</td>
+                <td class="num">89.8</td>
+                <td class="num">43/53 (81%)</td>
+                <td class="num">$17.98</td>
+                <td class="num">150.9s</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="figure-caption">
-          Combined coder leaderboard (Phases 1 + 3). GPT-6.2 Sol (medium) leads standalone Phase 1 coding at LSAS 98.6 (15/16 passed for $0.89), while Gemini 4 Hydrogen (high) leads combined solo and pair execution at ACI 96.7.
+          Combined coder leaderboard across 53 solo and pair trials per model (Phases 1 + 3). GPT-6.2 Sol (medium) edges standalone Phase 1 coding at Solo Q 98.4 (18/18 passed for $0.74), while GPT-6.3 Astra (medium) leads combined solo and pair execution at ACI 98.5 with 53/53 (100%) Pass@1 and 44.8s PAR-1 wall time.
         </p>
       </div>
 
@@ -217,23 +218,24 @@
             <h2 id="review">Code review calibration &amp; pair synergy</h2>
             <p>
               In Phase 2 (19 review tasks), reviewers inspect read-only repositories containing either real multi-commit regressions or clean idiomatic diffs.
-              <strong>Gemini 4 Neon (high)</strong> leads at <strong>LSAS 95.7</strong> with <strong>100% defect recall</strong> and only 2 blocking false alarms ($3.22, 81s median wall), followed by <strong>Gemini 4 Neon (medium)</strong> at <strong>LSAS 94.7</strong> (98% recall, $1.93, 53s median wall).
+              <strong>Gemini 4 Neon (medium)</strong> leads at <strong>Q_rev 98.8</strong> with <strong>100% defect recall</strong> and only 1 P0–P2 false alarm (18/19 Pass@1, $0.105/task, 31.9s median wall), closely followed by <strong>Gemini 4 Carbon (low)</strong> at <strong>Q_rev 98.2</strong> (100% recall, 1 false alarm, $0.078/task, 26.4s median wall) and <strong>DeepSeek V4.1 Flash 1214 (max)</strong> at <strong>Q_rev 90.6</strong> (96.7% recall at $0.005/task).
             </p>
             <p>
-              In Phase 3 (7 pair collaboration tasks), two combinations achieved a <strong>100.0 LSAS</strong> and <strong>7/7 Pass@1</strong>:
-              <strong>Claude Opus 5.5 (medium) → Gemini 4 Neon (medium)</strong> ($1.78, 79s median wall) and
-              <strong>Gemini 4 Hydrogen (high) → GPT-6.2 Astra (medium)</strong> ($2.04, 105s median wall).
+              In Phase 3 (7 pair collaboration tasks across 40 coder × reviewer pairings), <strong>25 pairings achieved 7/7 Pass@1</strong>, led by
+              <strong>Gemini 4 Neon (medium) → Gemini 4 Neon (medium)</strong> at <strong>Pair Q 99.7</strong> ($0.331/task, 120.5s median wall) and five pairings tied within 0.1 points at <strong>Pair Q 99.6</strong>, including
+              <strong>GPT-6.2 Sol (medium) → GPT-6.3 Astra (high)</strong> ($0.138/task, 51.3s median wall) and
+              <strong>GPT-6.3 Astra (medium) → Gemini 4 Carbon (low)</strong> ($0.220/task, 54.7s median wall).
             </p>
 
-            <h2 id="craft">Host-side code craft across 174 passing diffs</h2>
+            <h2 id="craft">Host-side code craft across 270 passing diffs</h2>
             <p>
               Passing tests alone does not tell you whether a model wrote clean code.
-              A separate host-side <code>craft</code> grader evaluates all <strong>174 passing diffs</strong> with Ruff, Oxfmt, and Oxlint anti-slop rules that are excluded from the trial sandbox so models cannot game them.
+              A separate host-side <code>craft</code> grader evaluates all <strong>270 passing diffs</strong> with Ruff, Oxfmt, and Oxlint anti-slop rules that are excluded from the trial sandbox so models cannot game them.
             </p>
           </div>
 
           <div class="figure-block">
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Host-side code craft evaluation across 174 passing diffs">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Host-side code craft evaluation across 270 passing diffs">
               <table class="data-table">
             <thead>
               <tr>
@@ -247,74 +249,74 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Claude Fable 5.2 (low)</strong></td>
+                <td><strong>Claude Fable 5.2 (medium)</strong></td>
+                <td class="num">12</td>
+                <td class="num">366</td>
+                <td class="num">85</td>
+                <td class="num"><strong>0</strong></td>
+                <td class="num">1.00×</td>
+              </tr>
+              <tr>
+                <td>Claude Opus 5.5 (medium)</td>
+                <td class="num">12</td>
+                <td class="num">619</td>
+                <td class="num">128</td>
+                <td class="num">2</td>
+                <td class="num">1.37×</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Sonnet 5.5 (high)</strong></td>
                 <td class="num">13</td>
-                <td class="num">278</td>
-                <td class="num">43</td>
-                <td class="num"><strong>0</strong></td>
-                <td class="num">1.00×</td>
-              </tr>
-              <tr>
-                <td><strong>Claude Opus 5.5 (medium)</strong></td>
-                <td class="num">21</td>
-                <td class="num">431</td>
-                <td class="num">169</td>
-                <td class="num"><strong>0</strong></td>
-                <td class="num">1.18×</td>
-              </tr>
-              <tr>
-                <td>Claude Sonnet 5.5 (high)</td>
-                <td class="num">18</td>
-                <td class="num">540</td>
-                <td class="num">134</td>
+                <td class="num">743</td>
+                <td class="num">176</td>
                 <td class="num">2</td>
-                <td class="num">1.00×</td>
+                <td class="num"><strong>0.92×</strong></td>
               </tr>
               <tr>
-                <td><strong>GPT-6.2 Astra (medium)</strong></td>
-                <td class="num">23</td>
-                <td class="num">679</td>
-                <td class="num">156</td>
+                <td><strong>GPT-6.3 Astra (medium)</strong></td>
+                <td class="num">53</td>
+                <td class="num">1,015</td>
+                <td class="num">237</td>
                 <td class="num">2</td>
-                <td class="num"><strong>0.73×</strong></td>
+                <td class="num"><strong>0.80×</strong></td>
               </tr>
               <tr>
                 <td><strong>GPT-6.2 Sol (medium)</strong></td>
-                <td class="num">25</td>
-                <td class="num">808</td>
-                <td class="num">168</td>
-                <td class="num">2</td>
-                <td class="num"><strong>0.81×</strong></td>
+                <td class="num">49</td>
+                <td class="num">1,196</td>
+                <td class="num">326</td>
+                <td class="num">3</td>
+                <td class="num"><strong>0.96×</strong></td>
               </tr>
               <tr>
-                <td>DeepSeek Flash (high)</td>
-                <td class="num">18</td>
-                <td class="num">848</td>
-                <td class="num">75</td>
-                <td class="num">5</td>
-                <td class="num">1.00×</td>
-              </tr>
-              <tr>
-                <td>Gemini 4 Neon (medium)</td>
-                <td class="num">27</td>
-                <td class="num">1,499</td>
-                <td class="num">180</td>
+                <td>DeepSeek V4.1 Flash 1214 (high)</td>
+                <td class="num">29</td>
+                <td class="num">1,322</td>
+                <td class="num">162</td>
                 <td class="num">8</td>
                 <td class="num">1.00×</td>
               </tr>
               <tr>
-                <td>Gemini 4 Hydrogen (high)</td>
-                <td class="num">29</td>
-                <td class="num">2,110</td>
-                <td class="num">293</td>
-                <td class="num">14</td>
+                <td>Gemini 4 Neon (medium)</td>
+                <td class="num">52</td>
+                <td class="num">2,296</td>
+                <td class="num">226</td>
+                <td class="num">8</td>
                 <td class="num">1.10×</td>
+              </tr>
+              <tr>
+                <td>Gemini 4 Hydrogen (high)</td>
+                <td class="num">50</td>
+                <td class="num">2,594</td>
+                <td class="num">341</td>
+                <td class="num">16</td>
+                <td class="num">1.12×</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="figure-caption">
-          Trade-off revealed by host-side craft checks: Claude Opus 5.5 and Fable 5.2 produce zero structural complexity/nesting violations, GPT-6.2 Astra and Sol write the tightest diffs (0.73×–0.81×), and Gemini 4 Hydrogen solves the highest share of tasks while writing larger diffs.
+          Trade-off revealed by host-side craft checks: Claude Fable 5.2 (medium) produces zero structural complexity/nesting violations, GPT-6.3 Astra (medium) writes the tightest diffs (0.80×) while passing all 53 trials, and Gemini 4 Hydrogen (high) writes larger diffs.
         </p>
       </div>
 
@@ -341,11 +343,11 @@
             <div class="code-block">
               <div class="code-header">CLI execution &amp; trial output</div>
               <pre class="code-pre" tabindex="0"><code>$ bun ./src/cli.ts run --phase coder --sandbox require
-Starting 128 trial(s) (4 workers) -> artifacts/2026-11-26T09-15-00Z
+Starting 144 trial(s) (6 workers) -> artifacts/2026-12-14T14-29-12Z
 Refreshing OpenCode models catalog...
-[1/128] PASS 100% | coder-convention-autonomy | google/gemini-4-hydrogen#high | 42.3s | $0.1842
-[2/128] PASS 100% | coder-py-ssrf-ip-pinning | openai/gpt-6.2-sol#medium | 47.0s | $0.0615
-Done: 95/128 passed | 18m 14.2s | $20.5700 | artifacts/2026-11-26T09-15-00Z/summary.md</code></pre>
+[1/144] PASS 100% | coder-convention-autonomy | openai/gpt-6.3-astra#medium | 24.2s | $0.1160
+[2/144] PASS 100% | coder-py-ssrf-ip-pinning | openai/gpt-6.2-sol#medium | 41.0s | $0.0410
+Done: 127/144 passed | 24m 18.4s | $20.0300 | artifacts/2026-12-14T14-29-12Z/summary.md</code></pre>
             </div>
           </div>
         </article>
@@ -375,6 +377,7 @@ Done: 95/128 passed | 18m 14.2s | $20.5700 | artifacts/2026-11-26T09-15-00Z/summ
         </div>
         <div class="rail-repos">
           <a href="https://github.com/gotenksIN/omkar-swe-bench" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
+          <a href="https://gotenksin.github.io/omkar-swe-bench/" target="_blank" rel="noopener noreferrer">Interactive report ↗</a>
         </div>
       </aside>
     </div>

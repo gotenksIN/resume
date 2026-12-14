@@ -128,8 +128,8 @@
     date: "2026",
     url: "https://github.com/gotenksIN/omkar-swe-bench",
     body: [
-      - Built an OpenCode benchmark running 42 tasks (coder, reviewer, pair) across 392 `bwrap` trials.
-      - Graded outputs via behavioral probes, AST checks, Git invariants, and trace verification (`LSAS`/`ACI`).
+      - Built an OpenCode benchmark running 44 tasks (coder, reviewer, pair) across 557 `bwrap` trials.
+      - Graded outputs via behavioral probes, AST checks, Git invariants, and trace verification (`Q`/`ACI`).
     ],
   )
   #entry(
